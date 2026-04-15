@@ -1,0 +1,935 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Randack Group — Sonderschrauben. Auf den Mikrometer. Auf die Minute.</title>
+<meta name="description" content="Randack Group fertigt Sonderschrauben, Schmiede- und Drehteile in Mikrometer-Toleranz — Ersatzteile auf Wunsch innerhalb von 24 Stunden. Drei Kontinente, ein Standard." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        midnight: '#0E1A2B',
+        copper:   '#B8552E',
+        'copper-dark': '#8E3F20',
+        steel:    '#6F7B87',
+        paper:    '#F4F1EC',
+        'paper-2': '#EBE6DD',
+        graphite: '#2A2F36',
+        green:    '#3F7D5A',
+        amber:    '#C98A14',
+      },
+      fontFamily: {
+        display: ['Fraunces','Georgia','serif'],
+        sans:    ['Inter','-apple-system','Segoe UI','sans-serif'],
+        mono:    ['JetBrains Mono','SF Mono','Menlo','monospace'],
+      },
+      letterSpacing: { tightest: '-0.035em' },
+    },
+  },
+};
+</script>
+<style>
+  html{ scroll-behavior:smooth; }
+  body{
+    background:#F4F1EC;
+    color:#2A2F36;
+    font-family:'Inter',sans-serif;
+    font-feature-settings:"ss01","cv11";
+    line-height:1.7;
+  }
+  .font-display{ font-family:'Fraunces',Georgia,serif; font-variation-settings:"opsz" 144; }
+  .display-xl{ font-family:'Fraunces',Georgia,serif; font-weight:500; font-variation-settings:"opsz" 144; letter-spacing:-0.035em; line-height:1.02; }
+  .mono{ font-family:'JetBrains Mono',monospace; }
+
+  /* subtle paper grain via SVG noise */
+  .grain::before{
+    content:""; position:absolute; inset:0; pointer-events:none; opacity:.045; mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.9 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+
+  /* layered, color-tinted shadow */
+  .shadow-craft{
+    box-shadow:
+      0 1px 0 rgba(14,26,43,.04),
+      0 8px 20px -12px rgba(14,26,43,.18),
+      0 30px 60px -28px rgba(184,85,46,.18);
+  }
+  .shadow-craft-deep{
+    box-shadow:
+      0 1px 0 rgba(255,255,255,.04) inset,
+      0 20px 40px -20px rgba(0,0,0,.6),
+      0 60px 100px -40px rgba(184,85,46,.25);
+  }
+
+  /* tolerance pattern divider */
+  .tol-pattern{
+    background-image:
+      repeating-linear-gradient(90deg, rgba(14,26,43,.12) 0 1px, transparent 1px 8px);
+  }
+
+  /* hero radial wash */
+  .hero-wash{
+    background:
+      radial-gradient(1200px 700px at 85% 10%, rgba(184,85,46,.18), transparent 60%),
+      radial-gradient(900px 600px at 10% 90%, rgba(111,123,135,.20), transparent 60%),
+      linear-gradient(180deg, #0E1A2B 0%, #0B1624 100%);
+  }
+
+  .ease-spring{ transition-timing-function:cubic-bezier(.22,1,.36,1); }
+
+  /* link underline treatment */
+  .link-ul{ position:relative; }
+  .link-ul::after{
+    content:""; position:absolute; left:0; right:0; bottom:-3px; height:1px;
+    background:currentColor; transform-origin:left; transform:scaleX(0);
+    transition:transform 400ms cubic-bezier(.22,1,.36,1);
+  }
+  .link-ul:hover::after{ transform:scaleX(1); }
+
+  /* callout chip */
+  .chip{
+    display:inline-flex; align-items:center; gap:.5rem;
+    padding:.4rem .75rem; border:1px solid rgba(14,26,43,.15); border-radius:999px;
+    font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.04em; text-transform:uppercase;
+    background:rgba(244,241,236,.6); backdrop-filter:blur(4px);
+  }
+  .chip-dark{
+    border-color:rgba(244,241,236,.18); background:rgba(244,241,236,.05); color:#EBE6DD;
+  }
+  .chip .dot{ width:6px; height:6px; border-radius:999px; background:#B8552E; box-shadow:0 0 0 3px rgba(184,85,46,.2); }
+
+  /* buttons */
+  .btn{
+    display:inline-flex; align-items:center; gap:.6rem;
+    padding:.9rem 1.25rem; border-radius:999px;
+    font-weight:500; font-size:14.5px; letter-spacing:-0.005em;
+    transition:transform 200ms cubic-bezier(.22,1,.36,1), background-color 200ms cubic-bezier(.22,1,.36,1), color 200ms cubic-bezier(.22,1,.36,1), box-shadow 200ms cubic-bezier(.22,1,.36,1);
+  }
+  .btn-primary{ background:#B8552E; color:#F4F1EC; box-shadow:0 10px 24px -12px rgba(184,85,46,.6); }
+  .btn-primary:hover{ background:#9C4724; transform:translateY(-1px); }
+  .btn-primary:active{ transform:translateY(0); }
+  .btn-primary:focus-visible{ outline:2px solid #F4F1EC; outline-offset:3px; }
+
+  .btn-ghost{ border:1px solid rgba(244,241,236,.25); color:#F4F1EC; }
+  .btn-ghost:hover{ background:rgba(244,241,236,.08); transform:translateY(-1px); }
+
+  .btn-dark{ background:#0E1A2B; color:#F4F1EC; }
+  .btn-dark:hover{ background:#16273F; transform:translateY(-1px); }
+
+  /* service card */
+  .svc{ position:relative; overflow:hidden; transition:transform 400ms cubic-bezier(.22,1,.36,1); }
+  .svc:hover{ transform:translateY(-2px); }
+  .svc .img-wrap{ position:relative; overflow:hidden; border-radius:14px; }
+  .svc .img-wrap::after{
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(to top, rgba(14,26,43,.65), rgba(14,26,43,0) 55%);
+  }
+  .svc .img-wrap::before{
+    content:""; position:absolute; inset:0; z-index:2;
+    background:#B8552E; mix-blend-mode:multiply; opacity:.12; pointer-events:none;
+  }
+  .svc img{ transition:transform 600ms cubic-bezier(.22,1,.36,1); }
+  .svc:hover img{ transform:scale(1.03); }
+
+  /* accordion */
+  details > summary{ list-style:none; cursor:pointer; }
+  details > summary::-webkit-details-marker{ display:none; }
+  details[open] .acc-plus{ transform:rotate(45deg); }
+  .acc-plus{ transition:transform 300ms cubic-bezier(.22,1,.36,1); }
+
+  /* dimension callout (technical drawing language) */
+  .dim{
+    display:inline-flex; align-items:center; gap:.5rem;
+    font-family:'JetBrains Mono',monospace; font-size:11px; color:#B8552E; letter-spacing:.04em;
+  }
+  .dim::before, .dim::after{ content:""; height:1px; width:18px; background:currentColor; opacity:.7; }
+
+  /* big ticker heading */
+  .ticker{ font-family:'Fraunces',serif; font-weight:500; letter-spacing:-0.035em; line-height:.95; }
+
+  /* scroll-in subtle */
+  @media (prefers-reduced-motion:no-preference){
+    .reveal{ opacity:0; transform:translateY(12px); transition:opacity 600ms cubic-bezier(.22,1,.36,1), transform 600ms cubic-bezier(.22,1,.36,1); }
+    .reveal.in{ opacity:1; transform:none; }
+  }
+
+  /* nav */
+  .nav-blur{ backdrop-filter:blur(12px); background:rgba(244,241,236,.72); }
+  .nav-blur-dark{ backdrop-filter:blur(12px); background:rgba(14,26,43,.72); }
+</style>
+</head>
+<body class="antialiased">
+
+<!-- NAV -->
+<header class="sticky top-0 z-50 nav-blur border-b border-midnight/10">
+  <div class="max-w-[1320px] mx-auto px-6 lg:px-10 h-16 flex items-center justify-between">
+    <a href="#top" class="flex items-center gap-3 group">
+      <!-- Monogram mark: R built from thread pitch -->
+      <svg width="28" height="28" viewBox="0 0 32 32" class="text-midnight" aria-hidden="true">
+        <rect x="2" y="2" width="28" height="28" rx="4" fill="currentColor"/>
+        <path d="M9 8h10a5 5 0 0 1 0 10h-3l6 6h-4l-6-6H13v6H9V8zm4 4v4h6a2 2 0 1 0 0-4h-6z" fill="#F4F1EC"/>
+        <circle cx="25" cy="7" r="1.6" fill="#B8552E"/>
+      </svg>
+      <div class="leading-none">
+        <div class="font-display text-[18px] tracking-tightest text-midnight">Randack</div>
+        <div class="mono text-[9px] tracking-[.22em] text-steel uppercase mt-[2px]">Group · since 1964</div>
+      </div>
+    </a>
+
+    <nav class="hidden lg:flex items-center gap-8 text-[14px] text-graphite">
+      <a href="#herstellung" class="link-ul">Herstellung</a>
+      <a href="#programm"    class="link-ul">Lieferprogramm</a>
+      <a href="#qualitaet"   class="link-ul">Qualität</a>
+      <a href="#unternehmen" class="link-ul">Unternehmen</a>
+      <a href="#global"      class="link-ul">Standorte</a>
+      <a href="#faq"         class="link-ul">FAQ</a>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <a href="#kontakt" class="hidden sm:inline-flex btn btn-dark">
+        Kontakt
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8m0 0L7 3m4 4L7 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="top" class="relative hero-wash text-paper overflow-hidden grain">
+  <!-- background technical drawing grid -->
+  <div class="absolute inset-0 opacity-[.06] pointer-events-none"
+       style="background-image:linear-gradient(#F4F1EC 1px,transparent 1px),linear-gradient(90deg,#F4F1EC 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(ellipse at center,black 40%,transparent 75%);"></div>
+
+  <div class="relative max-w-[1320px] mx-auto px-6 lg:px-10 pt-16 lg:pt-24 pb-20 lg:pb-28">
+    <div class="flex items-center gap-3 mb-8">
+      <span class="chip chip-dark"><span class="dot"></span>Sonderschrauben-Manufaktur seit 1964</span>
+      <span class="hidden md:inline-flex mono text-[11px] tracking-[.22em] uppercase text-paper/60">DE · IN · US</span>
+    </div>
+
+    <h1 class="display-xl text-[clamp(48px,8.6vw,128px)] max-w-[16ch]">
+      Auf den
+      <span class="text-copper italic">Mikrometer.</span><br/>
+      Auf die <span class="italic">Minute.</span>
+    </h1>
+
+    <div class="mt-10 grid lg:grid-cols-12 gap-8 lg:gap-16">
+      <p class="lg:col-span-6 text-[18px] lg:text-[20px] leading-[1.6] text-paper/80 max-w-[56ch]">
+        Randack Group fertigt <strong class="text-paper">Sonderschrauben, Schmiede-, Kaltfließpress- und Drehteile</strong> für die Industrie — kompromisslos präzise, mit über 60 Jahren Erfahrung und einem Versprechen, das Produktionslinien am Laufen hält.
+      </p>
+
+      <div class="lg:col-span-6 lg:pl-10 lg:border-l border-paper/15">
+        <div class="mono text-[11px] tracking-[.22em] uppercase text-paper/50 mb-3">Unser Versprechen</div>
+        <p class="font-display text-[22px] lg:text-[26px] leading-snug text-paper">
+          „Ersatzteile auf Wunsch innerhalb von <span class="text-copper">24 Stunden</span>.
+          Weltweit. Zur geprüften Toleranz.&rdquo;
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="#programm" class="btn btn-primary">
+            Lieferprogramm ansehen
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8m0 0L7 3m4 4L7 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#kontakt" class="btn btn-ghost">Zeichnung anfragen</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- stat strip -->
+    <div class="mt-16 lg:mt-24 grid grid-cols-2 lg:grid-cols-4 gap-px bg-paper/10 border-y border-paper/10">
+      <div class="bg-midnight p-6 lg:p-8">
+        <div class="mono text-[11px] tracking-[.22em] uppercase text-paper/50">Toleranz</div>
+        <div class="ticker text-[40px] lg:text-[56px] text-paper mt-2">±0.005<span class="text-copper">mm</span></div>
+        <div class="text-paper/60 text-sm mt-1">CMM-geprüft, jede Charge.</div>
+      </div>
+      <div class="bg-midnight p-6 lg:p-8">
+        <div class="mono text-[11px] tracking-[.22em] uppercase text-paper/50">Ersatzteil-Zusage</div>
+        <div class="ticker text-[40px] lg:text-[56px] text-paper mt-2">24<span class="text-copper">h</span></div>
+        <div class="text-paper/60 text-sm mt-1">Ab Freigabe — dokumentiert.</div>
+      </div>
+      <div class="bg-midnight p-6 lg:p-8">
+        <div class="mono text-[11px] tracking-[.22em] uppercase text-paper/50">Erfahrung</div>
+        <div class="ticker text-[40px] lg:text-[56px] text-paper mt-2">60<span class="text-copper">+</span></div>
+        <div class="text-paper/60 text-sm mt-1">Jahre Sonderschrauben.</div>
+      </div>
+      <div class="bg-midnight p-6 lg:p-8">
+        <div class="mono text-[11px] tracking-[.22em] uppercase text-paper/50">Kontinente</div>
+        <div class="ticker text-[40px] lg:text-[56px] text-paper mt-2">3<span class="text-copper">.</span></div>
+        <div class="text-paper/60 text-sm mt-1">Ein Standard: DE · IN · US.</div>
+      </div>
+    </div>
+
+    <!-- hero image row -->
+    <div class="mt-16 grid lg:grid-cols-12 gap-4">
+      <div class="lg:col-span-8 relative rounded-2xl overflow-hidden shadow-craft-deep">
+        <img src="https://placehold.co/1600x900/0E1A2B/B8552E?text=Schmiede+·+Forge+Floor" alt="Schmiedehalle — Randack Produktion" class="w-full h-[280px] lg:h-[520px] object-cover"/>
+        <div class="absolute inset-0 pointer-events-none" style="background:linear-gradient(to top, rgba(14,26,43,.55), rgba(14,26,43,0) 55%);"></div>
+        <div class="absolute left-6 bottom-6 right-6 flex items-end justify-between">
+          <div>
+            <div class="mono text-[11px] tracking-[.22em] uppercase text-paper/60">Werk Hagen · DE</div>
+            <div class="font-display text-[22px] lg:text-[28px] text-paper mt-1">Warmumformung &amp; Gesenkschmiede</div>
+          </div>
+          <span class="chip chip-dark hidden md:inline-flex"><span class="dot"></span>Live-Produktion</span>
+        </div>
+      </div>
+      <div class="lg:col-span-4 grid grid-rows-2 gap-4">
+        <div class="relative rounded-2xl overflow-hidden shadow-craft-deep">
+          <img src="https://placehold.co/800x500/2A2F36/F4F1EC?text=CMM+Messraum" alt="Messraum" class="w-full h-full object-cover"/>
+          <div class="absolute inset-0" style="background:linear-gradient(to top, rgba(14,26,43,.55), transparent 55%);"></div>
+          <div class="absolute left-4 bottom-4 mono text-[11px] tracking-[.22em] uppercase text-paper/80">QC · Messraum</div>
+        </div>
+        <div class="relative rounded-2xl overflow-hidden shadow-craft-deep">
+          <img src="https://placehold.co/800x500/B8552E/F4F1EC?text=Gewinde+Makro" alt="Gewinde-Detail" class="w-full h-full object-cover"/>
+          <div class="absolute inset-0" style="background:linear-gradient(to top, rgba(14,26,43,.45), transparent 55%);"></div>
+          <div class="absolute left-4 bottom-4 mono text-[11px] tracking-[.22em] uppercase text-paper">Detail · Gewindeflanke</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tol-pattern h-6 opacity-40"></div>
+</section>
+
+<!-- PROBLEM / TRUST STATEMENT -->
+<section class="relative max-w-[1320px] mx-auto px-6 lg:px-10 py-24 lg:py-32">
+  <div class="grid lg:grid-cols-12 gap-10">
+    <div class="lg:col-span-4">
+      <div class="dim">SEKTION 01</div>
+      <div class="mt-3 mono text-[11px] tracking-[.22em] uppercase text-steel">Warum Randack</div>
+    </div>
+    <div class="lg:col-span-8">
+      <h2 class="display-xl text-[clamp(32px,4.5vw,64px)]">
+        Ein einziger fehlerhafter Bolzen stoppt eine Linie. Deshalb gibt es <span class="italic text-copper">uns</span>.
+      </h2>
+      <p class="mt-8 text-[17px] leading-[1.7] text-graphite max-w-[62ch]">
+        Sonderschrauben sind nicht das lauteste Bauteil in einer Maschine — aber oft das entscheidende. Randack ist der Fertigungspartner für Einkäufer und Konstrukteure, die keine Ausschusstoleranz haben: Automobilzulieferer der Tier-1-Ebene, Maschinenbau-OEMs, Energietechnik und industrielle Serienfertigung.
+      </p>
+      <p class="mt-4 text-[17px] leading-[1.7] text-graphite max-w-[62ch]">
+        Wir lesen Ihre Zeichnung. Wir pushen zurück, wo eine Toleranz Geld kostet ohne etwas zu leisten. Wir liefern das Muster, die Nullserie und — wenn es einmal eng wird — das Ersatzteil am nächsten Tag.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- HERSTELLUNG / SERVICE CARDS -->
+<section id="herstellung" class="relative bg-paper-2 border-y border-midnight/10">
+  <div class="max-w-[1320px] mx-auto px-6 lg:px-10 py-24 lg:py-32">
+    <div class="flex flex-wrap items-end justify-between gap-6 mb-14">
+      <div>
+        <div class="dim">SEKTION 02</div>
+        <div class="mt-3 mono text-[11px] tracking-[.22em] uppercase text-steel">Herstellung</div>
+        <h2 class="display-xl text-[clamp(32px,4.5vw,64px)] mt-4 max-w-[18ch]">
+          Vier Verfahren. <span class="italic text-copper">Ein</span> Qualitätsanspruch.
+        </h2>
+      </div>
+      <a href="#kontakt" class="btn btn-dark">
+        Verfahren besprechen
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8m0 0L7 3m4 4L7 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6 lg:gap-8">
+      <!-- Card -->
+      <article class="svc bg-paper rounded-2xl p-6 lg:p-8 shadow-craft">
+        <div class="flex items-center justify-between mb-5">
+          <span class="mono text-[11px] tracking-[.22em] uppercase text-copper">01 · Warmumformung</span>
+          <span class="mono text-[11px] text-steel">bis Ø 90mm</span>
+        </div>
+        <div class="img-wrap mb-6">
+          <img src="https://placehold.co/900x500/0E1A2B/B8552E?text=Schmiedeteil" alt="" class="w-full h-56 object-cover"/>
+        </div>
+        <h3 class="font-display text-[28px] text-midnight tracking-tightest">Warmform- &amp; Schmiedeteile</h3>
+        <p class="mt-3 text-graphite/90 text-[15.5px]">Gesenkgeschmiedete Rohlinge für hochbeanspruchte Schrauben­bolzen, Wellen und Sonderteile. Faserverlauf nach Bauteilgeometrie — nicht nach Werkzeug.</p>
+        <div class="mt-5 flex flex-wrap gap-2 mono text-[11px]">
+          <span class="px-2 py-1 border border-midnight/15 rounded">Stahl 1.xxxx</span>
+          <span class="px-2 py-1 border border-midnight/15 rounded">Rostfrei</span>
+          <span class="px-2 py-1 border border-midnight/15 rounded">Einsatz- / Vergütungsstähle</span>
+        </div>
+      </article>
+
+      <article class="svc bg-paper rounded-2xl p-6 lg:p-8 shadow-craft">
+        <div class="flex items-center justify-between mb-5">
+          <span class="mono text-[11px] tracking-[.22em] uppercase text-copper">02 · Kaltumformung</span>
+          <span class="mono text-[11px] text-steel">M3 – M36</span>
+        </div>
+        <div class="img-wrap mb-6">
+          <img src="https://placehold.co/900x500/2A2F36/F4F1EC?text=Kaltfliesspressen" alt="" class="w-full h-56 object-cover"/>
+        </div>
+        <h3 class="font-display text-[28px] text-midnight tracking-tightest">Kaltfließpressteile</h3>
+        <p class="mt-3 text-graphite/90 text-[15.5px]">Kaltumformung für hohe Stückzahlen, saubere Oberflächen und ungestörten Faserverlauf. Sonderkopfgeometrien, Mehrstufenpressteile, Verbundbauteile.</p>
+        <div class="mt-5 flex flex-wrap gap-2 mono text-[11px]">
+          <span class="px-2 py-1 border border-midnight/15 rounded">Mehrstufig</span>
+          <span class="px-2 py-1 border border-midnight/15 rounded">Serienfähig</span>
+          <span class="px-2 py-1 border border-midnight/15 rounded">Ø bis 36mm</span>
+        </div>
+      </article>
+
+      <article class="svc bg-paper rounded-2xl p-6 lg:p-8 shadow-craft">
+        <div class="flex items-center justify-between mb-5">
+          <span class="mono text-[11px] tracking-[.22em] uppercase text-copper">03 · Zerspanung</span>
+          <span class="mono text-[11px] text-steel">CNC · Mehrspindel</span>
+        </div>
+        <div class="img-wrap mb-6">
+          <img src="https://placehold.co/900x500/6F7B87/F4F1EC?text=Drehteile" alt="" class="w-full h-56 object-cover"/>
+        </div>
+        <h3 class="font-display text-[28px] text-midnight tracking-tightest">Drehteile &amp; Achsen / Wellen</h3>
+        <p class="mt-3 text-graphite/90 text-[15.5px]">Achsen, Wellen, Dehnschrauben und komplex bearbeitete Präzisions­drehteile. Mehrspindler, CNC-Langdreher, Rundschleifen — in einer Hand.</p>
+        <div class="mt-5 flex flex-wrap gap-2 mono text-[11px]">
+          <span class="px-2 py-1 border border-midnight/15 rounded">Dehnschrauben</span>
+          <span class="px-2 py-1 border border-midnight/15 rounded">Wellen Ø ≤ 120mm</span>
+          <span class="px-2 py-1 border border-midnight/15 rounded">Schleifen</span>
+        </div>
+      </article>
+
+      <article class="svc bg-paper rounded-2xl p-6 lg:p-8 shadow-craft">
+        <div class="flex items-center justify-between mb-5">
+          <span class="mono text-[11px] tracking-[.22em] uppercase text-copper">04 · Baugruppen</span>
+          <span class="mono text-[11px] text-steel">gepresst · geschweißt</span>
+        </div>
+        <div class="img-wrap mb-6">
+          <img src="https://placehold.co/900x500/B8552E/0E1A2B?text=Baugruppen" alt="" class="w-full h-56 object-cover"/>
+        </div>
+        <h3 class="font-display text-[28px] text-midnight tracking-tightest">Baugruppen — gepresst / geschweißt</h3>
+        <p class="mt-3 text-graphite/90 text-[15.5px]">Einbaufertige Verbundbauteile: Schraube + Hülse, Schweißbolzen + Trägerblech, mehrteilige Pressverbindungen. Montage und 100%-Prüfung inhouse.</p>
+        <div class="mt-5 flex flex-wrap gap-2 mono text-[11px]">
+          <span class="px-2 py-1 border border-midnight/15 rounded">Montage</span>
+          <span class="px-2 py-1 border border-midnight/15 rounded">Schweißprüfung</span>
+          <span class="px-2 py-1 border border-midnight/15 rounded">100% Optik</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- LIEFERPROGRAMM TABLE -->
+<section id="programm" class="relative max-w-[1320px] mx-auto px-6 lg:px-10 py-24 lg:py-32">
+  <div class="grid lg:grid-cols-12 gap-10 mb-14">
+    <div class="lg:col-span-4">
+      <div class="dim">SEKTION 03</div>
+      <div class="mt-3 mono text-[11px] tracking-[.22em] uppercase text-steel">Lieferprogramm</div>
+      <h2 class="display-xl text-[clamp(32px,4.5vw,56px)] mt-4">Was Sie bei <span class="italic text-copper">uns</span> bekommen.</h2>
+    </div>
+    <div class="lg:col-span-8">
+      <p class="text-[17px] leading-[1.7] text-graphite max-w-[60ch]">
+        Alles nach Kundenzeichnung. Keine Kataloglogik, keine Standardmaße, wo Sie Sondermaße brauchen. Unter jedem Eintrag: Materialspektrum, Oberflächen, typische Geometrien.
+      </p>
+    </div>
+  </div>
+
+  <div class="overflow-hidden rounded-2xl border border-midnight/10 bg-paper shadow-craft">
+    <div class="grid grid-cols-12 bg-midnight text-paper/80 mono text-[11px] tracking-[.22em] uppercase">
+      <div class="col-span-1 p-4">Nr.</div>
+      <div class="col-span-5 p-4">Produktgruppe</div>
+      <div class="col-span-3 p-4 hidden md:block">Abmessung</div>
+      <div class="col-span-3 p-4 hidden md:block">Material / Oberfläche</div>
+    </div>
+    <!-- rows -->
+    <div class="divide-y divide-midnight/10">
+      <div class="grid grid-cols-12 items-center p-4 hover:bg-paper-2/50 transition-colors ease-spring">
+        <div class="col-span-1 mono text-copper text-sm">01</div>
+        <div class="col-span-11 md:col-span-5"><div class="font-display text-[20px] text-midnight">Sonder- und Spezialschrauben</div><div class="text-steel text-sm">Abnahmepflichtige Sonderschrauben nach Zeichnung</div></div>
+        <div class="col-span-6 md:col-span-3 mono text-sm text-graphite/80 hidden md:block">M3 – M72 · L ≤ 600mm</div>
+        <div class="col-span-6 md:col-span-3 mono text-sm text-graphite/80 hidden md:block">8.8 – 12.9 · A2/A4 · HDG</div>
+      </div>
+      <div class="grid grid-cols-12 items-center p-4 hover:bg-paper-2/50 transition-colors ease-spring">
+        <div class="col-span-1 mono text-copper text-sm">02</div>
+        <div class="col-span-11 md:col-span-5"><div class="font-display text-[20px] text-midnight">Schraubenbolzen</div><div class="text-steel text-sm">Stiftschrauben, Dehnschrauben, Zugbolzen</div></div>
+        <div class="col-span-6 md:col-span-3 mono text-sm text-graphite/80 hidden md:block">M6 – M56 · L ≤ 1000mm</div>
+        <div class="col-span-6 md:col-span-3 mono text-sm text-graphite/80 hidden md:block">Vergütungsstahl · Rostfrei</div>
+      </div>
+      <div class="grid grid-cols-12 items-center p-4 hover:bg-paper-2/50 transition-colors ease-spring">
+        <div class="col-span-1 mono text-copper text-sm">03</div>
+        <div class="col-span-11 md:col-span-5"><div class="font-display text-[20px] text-midnight">Warmform- / Schmiedeteile</div><div class="text-steel text-sm">Gesenkgeschmiedete Rohlinge &amp; Fertigteile</div></div>
+        <div class="col-span-6 md:col-span-3 mono text-sm text-graphite/80 hidden md:block">bis Ø 90mm · 3kg</div>
+        <div class="col-span-6 md:col-span-3 mono text-sm text-graphite/80 hidden md:block">Einsatz- &amp; Vergütungsstähle</div>
+      </div>
+      <div class="grid grid-cols-12 items-center p-4 hover:bg-paper-2/50 transition-colors ease-spring">
+        <div class="col-span-1 mono text-copper text-sm">04</div>
+        <div class="col-span-11 md:col-span-5"><div class="font-display text-[20px] text-midnight">Kaltfließpressteile</div><div class="text-steel text-sm">Mehrstufige Kaltumformung, Sonderkopfgeometrien</div></div>
+        <div class="col-span-6 md:col-span-3 mono text-sm text-graphite/80 hidden md:block">Ø 3 – 36mm</div>
+        <div class="col-span-6 md:col-span-3 mono text-sm text-graphite/80 hidden md:block">Draht/Stangenmaterial</div>
+      </div>
+      <div class="grid grid-cols-12 items-center p-4 hover:bg-paper-2/50 transition-colors ease-spring">
+        <div class="col-span-1 mono text-copper text-sm">05</div>
+        <div class="col-span-11 md:col-span-5"><div class="font-display text-[20px] text-midnight">Drehteile</div><div class="text-steel text-sm">CNC-Langdreh- und Mehrspindelteile</div></div>
+        <div class="col-span-6 md:col-span-3 mono text-sm text-graphite/80 hidden md:block">Ø 2 – 80mm</div>
+        <div class="col-span-6 md:col-span-3 mono text-sm text-graphite/80 hidden md:block">Stahl · Edelstahl · NE-Metalle</div>
+      </div>
+      <div class="grid grid-cols-12 items-center p-4 hover:bg-paper-2/50 transition-colors ease-spring">
+        <div class="col-span-1 mono text-copper text-sm">06</div>
+        <div class="col-span-11 md:col-span-5"><div class="font-display text-[20px] text-midnight">Achsen, Wellen, Dehnschrauben</div><div class="text-steel text-sm">Präzisionsbearbeitet, einsatzfertig</div></div>
+        <div class="col-span-6 md:col-span-3 mono text-sm text-graphite/80 hidden md:block">Ø ≤ 120mm · L ≤ 2000mm</div>
+        <div class="col-span-6 md:col-span-3 mono text-sm text-graphite/80 hidden md:block">Geschliffen · brüniert</div>
+      </div>
+      <div class="grid grid-cols-12 items-center p-4 hover:bg-paper-2/50 transition-colors ease-spring">
+        <div class="col-span-1 mono text-copper text-sm">07</div>
+        <div class="col-span-11 md:col-span-5"><div class="font-display text-[20px] text-midnight">Baugruppen — gepresst / geschweißt</div><div class="text-steel text-sm">Einbaufertige Verbundbauteile inkl. Montage</div></div>
+        <div class="col-span-6 md:col-span-3 mono text-sm text-graphite/80 hidden md:block">Projektspezifisch</div>
+        <div class="col-span-6 md:col-span-3 mono text-sm text-graphite/80 hidden md:block">100% Optik-Prüfung</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUALITÄT SECTION (dark) -->
+<section id="qualitaet" class="relative bg-midnight text-paper overflow-hidden grain">
+  <div class="absolute inset-0 opacity-[.05] pointer-events-none"
+       style="background-image:linear-gradient(#F4F1EC 1px,transparent 1px),linear-gradient(90deg,#F4F1EC 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at 70% 30%,black 20%,transparent 70%);"></div>
+
+  <div class="relative max-w-[1320px] mx-auto px-6 lg:px-10 py-24 lg:py-32">
+    <div class="grid lg:grid-cols-12 gap-10">
+      <div class="lg:col-span-5">
+        <div class="dim">SEKTION 04</div>
+        <div class="mt-3 mono text-[11px] tracking-[.22em] uppercase text-paper/50">Qualität</div>
+        <h2 class="display-xl text-[clamp(32px,4.5vw,64px)] mt-4">
+          Toleranz ist <span class="italic text-copper">Vertrauen</span>.
+        </h2>
+        <p class="mt-6 text-paper/75 max-w-[48ch] text-[17px] leading-[1.7]">
+          Präzision ist kein Merkmal, das wir bewerben — sondern das, wofür wir einstehen. Jede Charge CMM-vermessen, dokumentiert, rückverfolgbar. Abnahmepflichtig heißt bei uns: abgenommen.
+        </p>
+
+        <div class="mt-10 grid grid-cols-2 gap-4 max-w-md">
+          <div class="p-5 border border-paper/15 rounded-xl">
+            <div class="mono text-[11px] tracking-[.22em] uppercase text-paper/50">Zertifiziert</div>
+            <div class="font-display text-[22px] mt-2">IATF 16949</div>
+            <div class="text-paper/60 text-sm">Automotive QMS</div>
+          </div>
+          <div class="p-5 border border-paper/15 rounded-xl">
+            <div class="mono text-[11px] tracking-[.22em] uppercase text-paper/50">Zertifiziert</div>
+            <div class="font-display text-[22px] mt-2">ISO 9001</div>
+            <div class="text-paper/60 text-sm">Qualitätsmanagement</div>
+          </div>
+          <div class="p-5 border border-paper/15 rounded-xl">
+            <div class="mono text-[11px] tracking-[.22em] uppercase text-paper/50">Zertifiziert</div>
+            <div class="font-display text-[22px] mt-2">ISO 14001</div>
+            <div class="text-paper/60 text-sm">Umweltmanagement</div>
+          </div>
+          <div class="p-5 border border-paper/15 rounded-xl">
+            <div class="mono text-[11px] tracking-[.22em] uppercase text-paper/50">Freigabe</div>
+            <div class="font-display text-[22px] mt-2">PPAP / VDA</div>
+            <div class="text-paper/60 text-sm">Erstmusterprüfung</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7">
+        <div class="relative rounded-2xl overflow-hidden shadow-craft-deep">
+          <img src="https://placehold.co/1400x900/0E1A2B/B8552E?text=CMM+%C2%B7+Messraum" alt="" class="w-full h-[420px] lg:h-[560px] object-cover"/>
+          <div class="absolute inset-0" style="background:linear-gradient(to top, rgba(14,26,43,.65), transparent 55%);"></div>
+          <div class="absolute bottom-6 left-6 right-6 flex items-end justify-between">
+            <div>
+              <div class="mono text-[11px] tracking-[.22em] uppercase text-paper/60">Messraum · 20 °C ± 1 K</div>
+              <div class="font-display text-[22px] lg:text-[28px] mt-1">Jede Charge. Jedes Maß.</div>
+            </div>
+            <span class="chip chip-dark hidden md:inline-flex"><span class="dot"></span>CMM</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-4 mt-4">
+          <div class="p-5 bg-paper/5 border border-paper/10 rounded-xl">
+            <div class="mono text-[11px] tracking-[.22em] uppercase text-paper/50">100% Prüfung</div>
+            <div class="font-display text-[28px] mt-2">Optisch</div>
+          </div>
+          <div class="p-5 bg-paper/5 border border-paper/10 rounded-xl">
+            <div class="mono text-[11px] tracking-[.22em] uppercase text-paper/50">Härteprüfung</div>
+            <div class="font-display text-[28px] mt-2">HRC · HV</div>
+          </div>
+          <div class="p-5 bg-paper/5 border border-paper/10 rounded-xl">
+            <div class="mono text-[11px] tracking-[.22em] uppercase text-paper/50">Zugprüfung</div>
+            <div class="font-display text-[28px] mt-2">Rm · Rp0,2</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="tol-pattern h-6 opacity-40"></div>
+</section>
+
+<!-- PROCESS / 4 STEPS -->
+<section class="relative max-w-[1320px] mx-auto px-6 lg:px-10 py-24 lg:py-32">
+  <div class="grid lg:grid-cols-12 gap-10 mb-14">
+    <div class="lg:col-span-4">
+      <div class="dim">SEKTION 05</div>
+      <div class="mt-3 mono text-[11px] tracking-[.22em] uppercase text-steel">Vom Brief zur Serie</div>
+      <h2 class="display-xl text-[clamp(32px,4.5vw,56px)] mt-4">So <span class="italic text-copper">arbeiten</span> wir.</h2>
+    </div>
+    <div class="lg:col-span-8">
+      <p class="text-[17px] leading-[1.7] text-graphite max-w-[60ch]">
+        Vier Schritte zwischen Ihrer Anfrage und dem einbaufertigen Teil. Jeder Schritt hat einen Verantwortlichen mit Namen — keinen Ticketstatus.
+      </p>
+    </div>
+  </div>
+
+  <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="relative p-7 bg-paper-2 rounded-2xl border border-midnight/10 shadow-craft">
+      <div class="mono text-[11px] tracking-[.22em] uppercase text-copper">Schritt 01</div>
+      <div class="ticker text-[72px] text-midnight mt-2">01</div>
+      <h3 class="font-display text-[24px] tracking-tightest mt-2">Zeichnung &amp; Gespräch</h3>
+      <p class="text-graphite/90 text-[15px] mt-2">Wir lesen die Zeichnung und greifen zum Hörer — nicht zur E-Mail-Vorlage. Toleranzen, Material, Stückzahl, Timeline geklärt in unter 48 h.</p>
+    </div>
+    <div class="relative p-7 bg-paper-2 rounded-2xl border border-midnight/10 shadow-craft">
+      <div class="mono text-[11px] tracking-[.22em] uppercase text-copper">Schritt 02</div>
+      <div class="ticker text-[72px] text-midnight mt-2">02</div>
+      <h3 class="font-display text-[24px] tracking-tightest mt-2">Muster &amp; Freigabe</h3>
+      <p class="text-graphite/90 text-[15px] mt-2">Erstmusterbericht nach VDA/PPAP, inkl. Messprotokoll und Material­zeugnis. Freigabe oder strukturierte Schleife — nie Blackbox.</p>
+    </div>
+    <div class="relative p-7 bg-paper-2 rounded-2xl border border-midnight/10 shadow-craft">
+      <div class="mono text-[11px] tracking-[.22em] uppercase text-copper">Schritt 03</div>
+      <div class="ticker text-[72px] text-midnight mt-2">03</div>
+      <h3 class="font-display text-[24px] tracking-tightest mt-2">Serie &amp; Logistik</h3>
+      <p class="text-graphite/90 text-[15px] mt-2">EDI-Abrufe, Kanban, JIS möglich. Drei Werke — eine Dokumentation. Sie bestellen in Hagen und bekommen in Pune oder Detroit.</p>
+    </div>
+    <div class="relative p-7 bg-midnight text-paper rounded-2xl shadow-craft-deep">
+      <div class="mono text-[11px] tracking-[.22em] uppercase text-copper">Schritt 04</div>
+      <div class="ticker text-[72px] mt-2">24<span class="text-copper">h</span></div>
+      <h3 class="font-display text-[24px] tracking-tightest mt-2">Ersatzteil-Zusage</h3>
+      <p class="text-paper/80 text-[15px] mt-2">Steht eine Linie, rufen Sie an. Bestandsartikel verlassen unser Werk innerhalb von 24 Stunden. Dokumentiert. Verbindlich.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GLOBAL / GRUPPE -->
+<section id="global" class="relative bg-paper-2 border-y border-midnight/10">
+  <div class="max-w-[1320px] mx-auto px-6 lg:px-10 py-24 lg:py-32">
+    <div class="grid lg:grid-cols-12 gap-10 mb-14">
+      <div class="lg:col-span-5">
+        <div class="dim">SEKTION 06</div>
+        <div class="mt-3 mono text-[11px] tracking-[.22em] uppercase text-steel">Randack Group</div>
+        <h2 class="display-xl text-[clamp(32px,4.5vw,64px)] mt-4">
+          Drei Kontinente. <span class="italic text-copper">Ein</span> Standard.
+        </h2>
+      </div>
+      <div class="lg:col-span-7">
+        <p class="text-[17px] leading-[1.7] text-graphite max-w-[60ch]">
+          Randack ist familiengeführt und international aufgestellt. Die Muttergesellschaft in Deutschland, eine eigene Automotive-Einheit, und Schwesterwerke in Indien und Nordamerika — alle gefertigt nach denselben Abnahme­vorschriften.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+      <article class="p-7 bg-paper rounded-2xl border border-midnight/10 shadow-craft">
+        <div class="flex items-center justify-between">
+          <span class="mono text-[11px] tracking-[.22em] uppercase text-copper">RS · DE</span>
+          <span class="mono text-[11px] text-steel">HQ</span>
+        </div>
+        <h3 class="font-display text-[26px] tracking-tightest mt-3">RS Randack Spezialschrauben GmbH</h3>
+        <p class="text-graphite/85 text-[15px] mt-2">Muttergesellschaft und Kompetenzzentrum für Sonderschrauben seit 1964.</p>
+        <div class="mt-5 mono text-[12px] text-steel">Deutschland · Hagen</div>
+      </article>
+
+      <article class="p-7 bg-paper rounded-2xl border border-midnight/10 shadow-craft">
+        <div class="flex items-center justify-between">
+          <span class="mono text-[11px] tracking-[.22em] uppercase text-copper">RA · DE</span>
+          <span class="mono text-[11px] text-steel">Automotive</span>
+        </div>
+        <h3 class="font-display text-[26px] tracking-tightest mt-3">Randack Automotive GmbH</h3>
+        <p class="text-graphite/85 text-[15px] mt-2">Eigenständige Einheit für Serienteile mit IATF-16949-Freigabe für OEM- und Tier-1-Lieferketten.</p>
+        <div class="mt-5 mono text-[12px] text-steel">Deutschland</div>
+      </article>
+
+      <article class="p-7 bg-paper rounded-2xl border border-midnight/10 shadow-craft">
+        <div class="flex items-center justify-between">
+          <span class="mono text-[11px] tracking-[.22em] uppercase text-copper">RFI · IN</span>
+          <span class="mono text-[11px] text-steel">APAC</span>
+        </div>
+        <h3 class="font-display text-[26px] tracking-tightest mt-3">RFI Randack Fasteners India</h3>
+        <p class="text-graphite/85 text-[15px] mt-2">Lokale Fertigung für den indischen Markt — mit europäischen Abnahme­standards und englisch­sprachiger Dokumentation.</p>
+        <div class="mt-5 mono text-[12px] text-steel">Indien</div>
+      </article>
+
+      <article class="p-7 bg-paper rounded-2xl border border-midnight/10 shadow-craft">
+        <div class="flex items-center justify-between">
+          <span class="mono text-[11px] tracking-[.22em] uppercase text-copper">RFA · US</span>
+          <span class="mono text-[11px] text-steel">Americas</span>
+        </div>
+        <h3 class="font-display text-[26px] tracking-tightest mt-3">RFA Randack Fasteners Americas</h3>
+        <p class="text-graphite/85 text-[15px] mt-2">Kunden­nähe in Nord- und Südamerika, mit identischem Qualitäts­regime und deutscher Konstruktions­anbindung.</p>
+        <div class="mt-5 mono text-[12px] text-steel">Americas</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- UNTERNEHMEN / HERITAGE -->
+<section id="unternehmen" class="relative max-w-[1320px] mx-auto px-6 lg:px-10 py-24 lg:py-32">
+  <div class="grid lg:grid-cols-12 gap-10 items-center">
+    <div class="lg:col-span-6">
+      <div class="relative rounded-2xl overflow-hidden shadow-craft">
+        <img src="https://placehold.co/1200x1400/0E1A2B/F4F1EC?text=Werkhalle+%C2%B7+Hagen" alt="" class="w-full h-[520px] object-cover"/>
+        <div class="absolute inset-0 pointer-events-none" style="background:linear-gradient(to top, rgba(14,26,43,.55), transparent 55%);"></div>
+        <div class="absolute bottom-6 left-6 right-6 flex items-end justify-between text-paper">
+          <div>
+            <div class="mono text-[11px] tracking-[.22em] uppercase text-paper/60">Familiengeführt seit 1964</div>
+            <div class="font-display text-[26px] mt-1">Drei Generationen. Eine Toleranz.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="lg:col-span-6 lg:pl-8">
+      <div class="dim">SEKTION 07</div>
+      <div class="mt-3 mono text-[11px] tracking-[.22em] uppercase text-steel">Unternehmen</div>
+      <h2 class="display-xl text-[clamp(32px,4.2vw,56px)] mt-4 max-w-[18ch]">
+        Ein Mittelständler, der <span class="italic text-copper">antwortet</span>.
+      </h2>
+      <p class="mt-6 text-[17px] leading-[1.7] text-graphite max-w-[58ch]">
+        Randack gehört seit Gründung einer Familie. Das bedeutet kurze Wege, Entscheidungen am selben Tag und Ingenieure, die Ihre Zeichnung kennen — nicht nur Ihren Auftrag. Was Konzerne „Key-Account-Management&rdquo; nennen, heißt bei uns: der Ingenieur, der das Teil gefertigt hat, ruft zurück.
+      </p>
+
+      <dl class="mt-8 grid grid-cols-2 gap-6 max-w-md">
+        <div>
+          <dt class="mono text-[11px] tracking-[.22em] uppercase text-steel">Gegründet</dt>
+          <dd class="font-display text-[32px] text-midnight mt-1">1964</dd>
+        </div>
+        <div>
+          <dt class="mono text-[11px] tracking-[.22em] uppercase text-steel">Generation</dt>
+          <dd class="font-display text-[32px] text-midnight mt-1">3.</dd>
+        </div>
+        <div>
+          <dt class="mono text-[11px] tracking-[.22em] uppercase text-steel">Werke</dt>
+          <dd class="font-display text-[32px] text-midnight mt-1">DE · IN · US</dd>
+        </div>
+        <div>
+          <dt class="mono text-[11px] tracking-[.22em] uppercase text-steel">Kunden in</dt>
+          <dd class="font-display text-[32px] text-midnight mt-1">40+ Ländern</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRIES / LOGO STRIP -->
+<section class="relative bg-midnight text-paper overflow-hidden">
+  <div class="tol-pattern h-6 opacity-40"></div>
+  <div class="max-w-[1320px] mx-auto px-6 lg:px-10 py-20">
+    <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
+      <div>
+        <div class="mono text-[11px] tracking-[.22em] uppercase text-paper/50">Branchen</div>
+        <h2 class="display-xl text-[clamp(28px,3.8vw,48px)] mt-3">Wo unsere Teile <span class="italic text-copper">verbaut</span> werden.</h2>
+      </div>
+      <div class="mono text-[11px] tracking-[.22em] uppercase text-paper/50">40+ Länder · Tier-1 OEMs</div>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-px bg-paper/10 border border-paper/10 rounded-2xl overflow-hidden">
+      <div class="bg-midnight p-6 text-center">
+        <div class="font-display text-[20px]">Automotive</div>
+        <div class="mono text-[11px] text-paper/50 mt-1">Tier-1 · OEM</div>
+      </div>
+      <div class="bg-midnight p-6 text-center">
+        <div class="font-display text-[20px]">Maschinenbau</div>
+        <div class="mono text-[11px] text-paper/50 mt-1">Serien &amp; Sonder</div>
+      </div>
+      <div class="bg-midnight p-6 text-center">
+        <div class="font-display text-[20px]">Energietechnik</div>
+        <div class="mono text-[11px] text-paper/50 mt-1">Wind · Öl &amp; Gas</div>
+      </div>
+      <div class="bg-midnight p-6 text-center">
+        <div class="font-display text-[20px]">Bahntechnik</div>
+        <div class="mono text-[11px] text-paper/50 mt-1">Rolling Stock</div>
+      </div>
+      <div class="bg-midnight p-6 text-center">
+        <div class="font-display text-[20px]">Bauwesen</div>
+        <div class="mono text-[11px] text-paper/50 mt-1">Stahlbau</div>
+      </div>
+      <div class="bg-midnight p-6 text-center">
+        <div class="font-display text-[20px]">Nutzfahrzeuge</div>
+        <div class="mono text-[11px] text-paper/50 mt-1">Heavy duty</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="relative max-w-[1320px] mx-auto px-6 lg:px-10 py-24 lg:py-32">
+  <div class="grid lg:grid-cols-12 gap-10">
+    <div class="lg:col-span-4">
+      <div class="dim">SEKTION 08</div>
+      <div class="mt-3 mono text-[11px] tracking-[.22em] uppercase text-steel">Häufige Fragen</div>
+      <h2 class="display-xl text-[clamp(32px,4.2vw,52px)] mt-4">
+        Was Einkäufer und Konstrukteure <span class="italic text-copper">fragen</span>.
+      </h2>
+      <p class="mt-6 text-graphite/80 text-[15.5px] max-w-[38ch]">Keine Frage dabei? <a href="#kontakt" class="link-ul text-copper-dark">Sprechen Sie direkt mit einem unserer Ingenieure.</a></p>
+    </div>
+
+    <div class="lg:col-span-8 divide-y divide-midnight/10 border-t border-b border-midnight/10">
+      <details class="group py-6">
+        <summary class="flex items-start gap-6 justify-between">
+          <span class="font-display text-[22px] tracking-tightest text-midnight pr-6">Fertigen Sie auch Einzelstücke oder Kleinserien?</summary>
+          <span class="acc-plus mono text-copper text-[22px] shrink-0">+</span>
+        </summary>
+        <p class="mt-4 text-graphite/85 text-[15.5px] max-w-[62ch]">Ja. Vom Prototyp über die Nullserie bis zur Großserie — die Losgröße bestimmt das Verfahren, nicht ob wir den Auftrag annehmen. Muster in der Regel ab 2 Wochen.</p>
+      </details>
+      <details class="group py-6">
+        <summary class="flex items-start gap-6 justify-between">
+          <span class="font-display text-[22px] tracking-tightest text-midnight pr-6">Wie funktioniert die 24-Stunden-Ersatzteil-Zusage?</summary>
+          <span class="acc-plus mono text-copper text-[22px] shrink-0">+</span>
+        </summary>
+        <p class="mt-4 text-graphite/85 text-[15.5px] max-w-[62ch]">Für Bestandsartikel unserer Kunden halten wir Lagerbestand nach vereinbarter Strategie. Bestellung eingehend bis 12:00 → Versand am selben Werktag. Dokumentation inklusive, damit Sie Ihren QS-Prozess nicht neu aufsetzen müssen.</p>
+      </details>
+      <details class="group py-6">
+        <summary class="flex items-start gap-6 justify-between">
+          <span class="font-display text-[22px] tracking-tightest text-midnight pr-6">Welche Zertifizierungen und Freigaben haben Sie?</summary>
+          <span class="acc-plus mono text-copper text-[22px] shrink-0">+</span>
+        </summary>
+        <p class="mt-4 text-graphite/85 text-[15.5px] max-w-[62ch]">IATF 16949 (Automotive), ISO 9001, ISO 14001. PPAP und VDA-Band-2-konforme Erstmuster­prüfung. Material­zeugnisse 3.1 / 3.2 nach EN 10204 auf Wunsch Standard.</p>
+      </details>
+      <details class="group py-6">
+        <summary class="flex items-start gap-6 justify-between">
+          <span class="font-display text-[22px] tracking-tightest text-midnight pr-6">Können Sie EDI und JIS / Kanban abbilden?</summary>
+          <span class="acc-plus mono text-copper text-[22px] shrink-0">+</span>
+        </summary>
+        <p class="mt-4 text-graphite/85 text-[15.5px] max-w-[62ch]">Ja — EDI-Abrufe, JIS-Lieferungen und Kanban-Loops sind Teil unseres Standardbetriebs für Serien­kunden, weltweit synchron zwischen DE, IN und US.</p>
+      </details>
+      <details class="group py-6">
+        <summary class="flex items-start gap-6 justify-between">
+          <span class="font-display text-[22px] tracking-tightest text-midnight pr-6">Was brauchen Sie für ein belastbares Angebot?</summary>
+          <span class="acc-plus mono text-copper text-[22px] shrink-0">+</span>
+        </summary>
+        <p class="mt-4 text-graphite/85 text-[15.5px] max-w-[62ch]">2D-Zeichnung (idealerweise als PDF + STEP), gewünschter Werkstoff, Oberfläche, Stückzahl und Lieferfrequenz. Wenn Sie eine Altlieferanten-Nummer haben, helfen wir beim Re-Engineering.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT CTA -->
+<section id="kontakt" class="relative bg-midnight text-paper overflow-hidden grain">
+  <div class="absolute -top-24 -right-24 w-[520px] h-[520px] rounded-full opacity-40 pointer-events-none"
+       style="background:radial-gradient(circle, rgba(184,85,46,.5), transparent 60%);"></div>
+  <div class="relative max-w-[1320px] mx-auto px-6 lg:px-10 py-24 lg:py-32">
+    <div class="grid lg:grid-cols-12 gap-10">
+      <div class="lg:col-span-7">
+        <div class="dim">SEKTION 09</div>
+        <div class="mt-3 mono text-[11px] tracking-[.22em] uppercase text-paper/50">Kontakt</div>
+        <h2 class="display-xl text-[clamp(40px,6vw,96px)] mt-4 max-w-[16ch]">
+          Schicken Sie uns Ihre <span class="italic text-copper">Zeichnung</span>.
+        </h2>
+        <p class="mt-6 text-[18px] text-paper/75 max-w-[52ch]">
+          Sie bekommen innerhalb von 48 Stunden eine technische Antwort — keinen automatisierten Eingangsbestätigungs-Mailer. Versprochen.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="mailto:info@rs-randack.de" class="btn btn-primary">
+            Zeichnung senden
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8m0 0L7 3m4 4L7 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="tel:+49" class="btn btn-ghost">Ingenieur anrufen</a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 lg:pl-8 lg:border-l border-paper/15">
+        <div class="mono text-[11px] tracking-[.22em] uppercase text-paper/50">Hauptsitz</div>
+        <div class="font-display text-[24px] mt-2">RS Randack Spezialschrauben GmbH</div>
+        <p class="text-paper/70 mt-2">Deutschland · Hagen<br/>info@rs-randack.de</p>
+
+        <div class="mt-8 grid grid-cols-3 gap-3">
+          <div class="p-4 border border-paper/15 rounded-xl">
+            <div class="mono text-[10px] tracking-[.22em] uppercase text-paper/50">DE</div>
+            <div class="font-display text-[18px] mt-1">RS · RA</div>
+          </div>
+          <div class="p-4 border border-paper/15 rounded-xl">
+            <div class="mono text-[10px] tracking-[.22em] uppercase text-paper/50">IN</div>
+            <div class="font-display text-[18px] mt-1">RFI</div>
+          </div>
+          <div class="p-4 border border-paper/15 rounded-xl">
+            <div class="mono text-[10px] tracking-[.22em] uppercase text-paper/50">US</div>
+            <div class="font-display text-[18px] mt-1">RFA</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="tol-pattern h-6 opacity-40"></div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-[#0B1624] text-paper/70">
+  <div class="max-w-[1320px] mx-auto px-6 lg:px-10 py-16">
+    <div class="grid lg:grid-cols-12 gap-10">
+      <div class="lg:col-span-4">
+        <div class="flex items-center gap-3">
+          <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+            <rect x="2" y="2" width="28" height="28" rx="4" fill="#F4F1EC"/>
+            <path d="M9 8h10a5 5 0 0 1 0 10h-3l6 6h-4l-6-6H13v6H9V8zm4 4v4h6a2 2 0 1 0 0-4h-6z" fill="#0E1A2B"/>
+            <circle cx="25" cy="7" r="1.6" fill="#B8552E"/>
+          </svg>
+          <div class="leading-none">
+            <div class="font-display text-[20px] text-paper">Randack Group</div>
+            <div class="mono text-[10px] tracking-[.22em] uppercase text-paper/50 mt-1">Sonderschrauben seit 1964</div>
+          </div>
+        </div>
+        <p class="mt-6 max-w-[38ch] text-paper/65">
+          Auf den Mikrometer. Auf die Minute. — Sonderschrauben, Schmiede-, Kaltfließpress- und Drehteile für die internationale Industrie.
+        </p>
+      </div>
+
+      <div class="lg:col-span-2">
+        <div class="mono text-[11px] tracking-[.22em] uppercase text-paper/50">Programm</div>
+        <ul class="mt-4 space-y-2 text-paper/80 text-sm">
+          <li><a href="#programm" class="link-ul">Sonderschrauben</a></li>
+          <li><a href="#programm" class="link-ul">Schraubenbolzen</a></li>
+          <li><a href="#programm" class="link-ul">Warmform</a></li>
+          <li><a href="#programm" class="link-ul">Kaltfließpressen</a></li>
+          <li><a href="#programm" class="link-ul">Drehteile</a></li>
+          <li><a href="#programm" class="link-ul">Achsen / Wellen</a></li>
+          <li><a href="#programm" class="link-ul">Baugruppen</a></li>
+        </ul>
+      </div>
+
+      <div class="lg:col-span-2">
+        <div class="mono text-[11px] tracking-[.22em] uppercase text-paper/50">Unternehmen</div>
+        <ul class="mt-4 space-y-2 text-paper/80 text-sm">
+          <li><a href="#unternehmen" class="link-ul">Über uns</a></li>
+          <li><a href="#qualitaet" class="link-ul">Qualität</a></li>
+          <li><a href="#global" class="link-ul">Standorte</a></li>
+          <li><a href="#" class="link-ul">Karriere</a></li>
+          <li><a href="#" class="link-ul">Aktuelles</a></li>
+          <li><a href="#" class="link-ul">Download</a></li>
+        </ul>
+      </div>
+
+      <div class="lg:col-span-2">
+        <div class="mono text-[11px] tracking-[.22em] uppercase text-paper/50">Gruppe</div>
+        <ul class="mt-4 space-y-2 text-paper/80 text-sm">
+          <li>RS Randack</li>
+          <li>Randack Automotive</li>
+          <li>RFI · India</li>
+          <li>RFA · Americas</li>
+        </ul>
+      </div>
+
+      <div class="lg:col-span-2">
+        <div class="mono text-[11px] tracking-[.22em] uppercase text-paper/50">Kontakt</div>
+        <ul class="mt-4 space-y-2 text-paper/80 text-sm">
+          <li><a href="mailto:info@rs-randack.de" class="link-ul">info@rs-randack.de</a></li>
+          <li><a href="#" class="link-ul">Anfahrt</a></li>
+          <li><a href="#" class="link-ul">Vertretungen</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-16 pt-8 border-t border-paper/10 flex flex-wrap items-center justify-between gap-4 text-sm text-paper/55">
+      <div class="mono text-[11px] tracking-[.18em] uppercase">© 2026 Randack Group · Alle Rechte vorbehalten</div>
+      <ul class="flex flex-wrap gap-x-6 gap-y-2">
+        <li><a href="#" class="link-ul">Impressum</a></li>
+        <li><a href="#" class="link-ul">Datenschutz</a></li>
+        <li><a href="#" class="link-ul">Nutzungshinweise</a></li>
+        <li><a href="#" class="link-ul">AEB</a></li>
+        <li><a href="#" class="link-ul">ALB</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('section h2, section article, .reveal').forEach(el => {
+    el.classList.add('reveal'); io.observe(el);
+  });
+</script>
+</body>
+</html>
